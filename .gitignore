@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+.wrangler
+
+.env*
+node_modules
+.next
+.open-next
+.wrangler
+dist
+.DS_Store
