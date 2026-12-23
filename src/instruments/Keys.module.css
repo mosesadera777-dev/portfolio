@@ -1,0 +1,45 @@
+.halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kept,
+.sent {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-height: 178px;
+  padding: clamp(18px, 2.6vw, 30px);
+}
+
+.kept { border: 1px solid var(--line-strong); border-right-style: dashed; background: var(--sunk); }
+.sent { background: var(--signal); color: var(--ink); }
+
+.halves h4 {
+  margin: 0;
+  font-family: var(--wide);
+  font-size: 1rem;
+  font-weight: 580;
+}
+
+.halves code { font-family: var(--code); font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+
+.kept button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.controls { margin-top: 20px; }
+.problem { margin-top: 12px; }
+
+@media (max-width: 700px) {
+  .halves { grid-template-columns: minmax(0, 1fr); }
+  .kept, .sent { min-height: 130px; }
+  .kept { border-right-style: solid; border-bottom-style: dashed; }
+}

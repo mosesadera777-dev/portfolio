@@ -1,0 +1,32 @@
+.about {
+  position: relative;
+  z-index: 2;
+  padding: clamp(80px, 15vh, 170px) var(--gutter);
+  background: var(--ground);
+}
+
+.about h2 { max-width: 14em; font-size: clamp(2.125rem, 4.4vw, 4.25rem); }
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(36px, 7vw, 120px);
+  margin-top: clamp(32px, 6vh, 64px);
+}
+
+.story { display: grid; gap: 1em; align-content: start; }
+
+.story p {
+  max-width: 30em;
+  font-size: clamp(1.3125rem, 1.95vw, 1.8125rem);
+  line-height: 1.42;
+}
+
+.columns dl > div { padding: 14px 0; border-top: 1px solid var(--line); }
+.columns dl > div:last-child { border-bottom: 1px solid var(--line); }
+.columns dt { color: var(--soft); font-size: 1rem; }
+.columns dd { font-size: 1.1875rem; }
+
+@media (max-width: 860px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+}

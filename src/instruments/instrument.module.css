@@ -1,0 +1,52 @@
+.instrument {
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--raised);
+}
+
+.intro {
+  max-width: 38em;
+  margin: 10px 0 26px;
+  color: var(--soft);
+}
+
+.note { margin-top: 20px; font-size: 1rem; line-height: 1.45; color: var(--soft); }
+
+.instrument input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat;
+  cursor: grab;
+}
+
+.instrument input[type="range"]:active { cursor: grabbing; }
+
+.instrument input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 28px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--signal);
+}
+
+.instrument input[type="range"]::-moz-range-thumb {
+  width: 8px;
+  height: 28px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--signal);
+}
+
+.instrument select {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--ground);
+}
