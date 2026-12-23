@@ -72,6 +72,7 @@ export function Field() {
       looping = false;
       scene?.dispose();
       scene = null;
+      field.setAnimated(false);
       host.replaceChildren();
       still.style.opacity = "1";
       redraw();
@@ -105,6 +106,7 @@ export function Field() {
         host.replaceChildren();
         return; // No usable WebGL: the still image stays.
       }
+      field.setAnimated(true);
       canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (scene) dropScene(); }, { signal });
       scene.resize();
       updateLoop();
@@ -152,6 +154,7 @@ export function Field() {
       gsap.killTweensOf([still, ...host.children]);
       scene?.dispose();
       scene = null;
+      field.setAnimated(false);
       host.replaceChildren();
     };
   }, []);

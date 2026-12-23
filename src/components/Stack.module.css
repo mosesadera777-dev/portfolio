@@ -93,6 +93,13 @@
 
 .lines span { width: 2px; opacity: 0.75; transform-origin: top; }
 
+/* The table stays in place while its lines are drawn. The room for that is reserved here and not by the
+   script, so that a reload or an address like /#contact opens at the right place. */
+@media (min-width: 861px) and (min-height: 780px) and (prefers-reduced-motion: no-preference) {
+  .inner { position: sticky; top: 0; }
+  .section::after { content: ""; display: block; height: 110vh; }
+}
+
 @media (max-width: 860px) {
   .inner { min-height: 0; }
   .frame { --first: 44%; }

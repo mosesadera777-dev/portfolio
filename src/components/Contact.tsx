@@ -28,7 +28,7 @@ export function Contact() {
           linesClass: "line",
           aria: "none",
           autoSplit: true,
-          onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 1.1, stagger: 0.09, ease: "power4.out", scrollTrigger: { trigger: ref.current, start: "top 65%", once: true } }),
+          onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 1.1, stagger: 0.09, ease: "power4.out", scrollTrigger: { trigger: ref.current, start: "top 65%" } }),
         });
       });
     },

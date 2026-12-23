@@ -15,6 +15,7 @@ export function Stack() {
       const mm = gsap.matchMedia();
       mm.add({ motion: MOTION, pinned: `${MOTION} and ${WIDE} and (min-height: 780px)` }, (context) => {
         if (!context.conditions?.motion) return;
+        // Stack.module.css holds the table in place, under the same conditions.
         const pinned = !!context.conditions.pinned;
         const rows = gsap.utils.toArray<HTMLElement>("tbody tr");
         const timeline = gsap.timeline({
@@ -23,7 +24,6 @@ export function Stack() {
             trigger: pinned ? ref.current : "table",
             start: pinned ? "top top" : "top 75%",
             end: pinned ? "+=110%" : "bottom 65%",
-            pin: pinned,
             scrub: 0.5,
           },
         });

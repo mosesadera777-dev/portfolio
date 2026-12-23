@@ -71,8 +71,10 @@ export function Work() {
       mm.add(MOTION, () => {
         sections.forEach((section) => {
           const plate = section.querySelector("[data-plate]");
+          // It plays only once anyway. `once: true` would remove the trigger while GSAP is still counting
+          // them, which crashes the page when it opens or reloads further down.
           gsap
-            .timeline({ scrollTrigger: { trigger: plate, start: "top 82%", once: true } })
+            .timeline({ scrollTrigger: { trigger: plate, start: "top 82%" } })
             .from(plate, { clipPath: "inset(0 0 100% 0)", y: 40, duration: 1.1, ease: "power4.out", clearProps: "clipPath,transform" })
             .from(plate!.querySelectorAll("h2, p, dl > div, [class*=actions]"), { y: 22, autoAlpha: 0, duration: 0.7, stagger: 0.06, ease: "power3.out", clearProps: "all" }, 0.2);
         });
