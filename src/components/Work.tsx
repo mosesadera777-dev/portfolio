@@ -28,7 +28,7 @@ function Plate({ project }: { project: Project }) {
           Open the case study
         </Action>
         <Action href={live.href} quiet>
-          {live.label === "Source code" ? "View the source" : "Visit the live site"}
+          Visit the live site
           <span className="visually-hidden"> for {project.name}</span>
         </Action>
       </div>

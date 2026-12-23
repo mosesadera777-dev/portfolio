@@ -17,6 +17,10 @@ describe("projects", () => {
     expect(FORMS).toHaveLength(PROJECTS.length);
   });
 
+  it("puts each project's live site first", () => {
+    for (const { links } of PROJECTS) expect(new URL(links[0].href).hostname).not.toBe("github.com");
+  });
+
   it("links only over https", () => {
     for (const { href } of PROJECTS.flatMap((p) => p.links)) expect(new URL(href).protocol).toBe("https:");
   });

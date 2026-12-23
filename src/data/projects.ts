@@ -17,6 +17,7 @@ export interface Project {
   path: { name: string; does: string }[];
   highlights: { title: string; body: string }[];
   stack: string[];
+  /** The live site comes first. */
   links: ProjectLink[];
   note?: string;
 }
@@ -200,7 +201,10 @@ export const PROJECTS: readonly Project[] = [
       },
     ],
     stack: ["WireGuard", "Xray-core", "VLESS + Reality", "Cloudflare Workers", "Next.js 16", "Neon PostgreSQL", "Node.js", "Caddy", "GitHub Actions", "Vitest"],
-    links: [{ label: "Source code", href: "https://github.com/mosesadera777-dev/nebula-vpn" }],
+    links: [
+      { label: "Open NebulaVPN", href: "https://nebula-vpn.mosesadera777.workers.dev" },
+      { label: "Source code", href: "https://github.com/mosesadera777-dev/nebula-vpn" },
+    ],
   },
 ];
 
