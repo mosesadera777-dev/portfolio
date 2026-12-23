@@ -14,9 +14,19 @@ npm run check    # lint, types, tests and the production build
 
 `npm run build` writes the site to `./out`, which is the folder `wrangler.jsonc` deploys.
 
-## Before you deploy
+## Deploy it
 
-Set `NEXT_PUBLIC_SITE_URL` to the public address when you build, for example in the build settings on Cloudflare or in `.env.local`. It turns on the canonical link, the sitemap entry and the picture shown when the link is shared. The site works without it.
+In the Cloudflare dashboard, open Workers & Pages, create a Worker by importing this repository, and use:
+
+| Setting | Value |
+| --- | --- |
+| Name | `moses-portfolio` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+Every push to `main` then goes live. To deploy by hand instead, run `npm run build && npx wrangler deploy`.
+
+The public address is in `.env.production`. It fills in the canonical link, the sitemap and the picture shown when the link is shared. Change it there if you move to your own domain.
 
 ## Change the content
 
