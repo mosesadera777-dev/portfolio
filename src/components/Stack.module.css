@@ -55,7 +55,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 18px;
-  padding: clamp(9px, 1.35vh, 15px) 12px clamp(9px, 1.35vh, 15px) 0;
+  padding: clamp(8px, 1.05vh, 13px) 12px clamp(8px, 1.05vh, 13px) 0;
   font-weight: 400;
   text-align: left;
 }
@@ -86,7 +86,8 @@
   position: absolute;
   inset: var(--head) 0 0 var(--first);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   justify-items: center;
 }
 
@@ -98,4 +99,16 @@
   .frame thead th { padding-inline: 2px; font-size: 0.75rem; }
   .stop { width: 14px; height: 14px; box-shadow: 0 0 0 4px var(--sunk); }
   .frame tbody th small { font-size: 0.875rem; line-height: 1.3; }
+}
+
+/* The names don't fit side by side on a phone, so they run up their lines. */
+@media (max-width: 560px) {
+  .frame { --head: 122px; }
+  .frame thead th { font-size: 0.8125rem; }
+  .frame thead th > span {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
 }

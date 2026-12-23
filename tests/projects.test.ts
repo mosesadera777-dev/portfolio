@@ -12,13 +12,14 @@ const contrast = (a: string, b: string) => {
 };
 
 describe("projects", () => {
-  it("features exactly the four production projects", () => {
-    expect(PROJECTS.map((p) => p.slug)).toEqual(["pitchedge-ai", "studybridge", "atlas-radio", "nebula-vpn"]);
+  it("features exactly the five finished projects", () => {
+    expect(PROJECTS.map((p) => p.slug)).toEqual(["pitchedge-ai", "studybridge", "atlas-radio", "nebula-vpn", "office-installer"]);
     expect(FORMS).toHaveLength(PROJECTS.length);
   });
 
-  it("puts each project's live site first", () => {
-    for (const { links } of PROJECTS) expect(new URL(links[0].href).hostname).not.toBe("github.com");
+  it("puts the live site first, and the source where there is no live site", () => {
+    const sourceFirst = PROJECTS.filter(({ links }) => new URL(links[0].href).hostname === "github.com");
+    expect(sourceFirst.map((p) => p.slug)).toEqual(["office-installer"]);
   });
 
   it("links only over https", () => {
@@ -32,7 +33,11 @@ describe("projects", () => {
     }
   });
 
-  it("lists no shared tool that nothing uses", () => {
-    for (const row of SHARED_STACK) expect(row.used.some(Boolean)).toBe(true);
+  it("lists no shared tool that nothing uses, and no project without a tool", () => {
+    for (const row of SHARED_STACK) {
+      expect(row.used).toHaveLength(PROJECTS.length);
+      expect(row.used.some(Boolean)).toBe(true);
+    }
+    for (const i of PROJECTS.keys()) expect(SHARED_STACK.some((row) => row.used[i])).toBe(true);
   });
 });

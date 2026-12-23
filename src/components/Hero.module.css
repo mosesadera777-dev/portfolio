@@ -93,7 +93,6 @@
   position: absolute;
   top: -9px;
   left: 0;
-  width: 25%;
   height: 46px;
   transition: transform 0.9s var(--settle);
   pointer-events: none;
@@ -108,7 +107,7 @@
   background: var(--signal);
 }
 
-.scale ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.scale ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 
 .scale a {
   display: block;
@@ -141,7 +140,7 @@
 }
 
 @media (max-width: 420px) {
-  .scale a { padding-inline: 5px 0; font-size: 0.71875rem; letter-spacing: -0.045em; white-space: nowrap; }
+  .scale a { padding-inline: 5px 0; font-size: 0.75rem; line-height: 1.35; letter-spacing: -0.035em; }
 }
 
 /* Nothing moves by itself in this mode, so there is nothing to pause. */

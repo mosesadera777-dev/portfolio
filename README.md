@@ -1,6 +1,6 @@
 # Moses Adera's portfolio
 
-A single-page portfolio with four case studies: PitchEdge AI, StudyBridge, Atlas Radio and NebulaVPN. It builds to static files and is hosted on Cloudflare.
+A single-page portfolio with five case studies: PitchEdge AI, StudyBridge, Atlas Radio, NebulaVPN and Office Installer. It builds to static files and is hosted on Cloudflare.
 
 ## Run it
 
@@ -43,7 +43,7 @@ The public address is in `.env.production`. It fills in the canonical link, the 
 
 `src/field` holds one three.js point cloud that takes a different shape for each project.
 
-- `forms.ts` works out where the points sit in all four shapes. The first shape is a real grid of scorelines from the PitchEdge model.
+- `forms.ts` works out where the points sit in all five shapes. The first shape is a real grid of scorelines from the PitchEdge model.
 - `scene.ts` draws them in one call and blends between shapes on the graphics card.
 - `still.ts` draws the same shapes as a flat picture. Visitors get this instead, without downloading three.js, if they prefer reduced motion, have data saver on, or have no graphics chip.
 - `Field.tsx` stops the drawing loop when the field is off screen, the tab is hidden or a case study is open. If frames are slow it draws fewer points, then falls back to the still picture.
@@ -58,6 +58,7 @@ Each one is in `src/instruments` and loads when its case study opens.
 - **StudyBridge:** one lecture sentence in seven languages, with its formula left intact. These are fixed examples, not live translations.
 - **Atlas Radio:** plays a random station from the open [Radio Browser](https://www.radio-browser.info) directory.
 - **NebulaVPN:** makes a WireGuard key pair in the browser. Nothing is sent anywhere.
+- **Office Installer:** replays what the script prints when something is wrong with the PC. The lines were recorded from the script and shortened. Nothing on the visitor's device is checked.
 
 ## Fonts
 

@@ -3,5 +3,5 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/,
 
 export const TITLE = "Moses Adera, web developer and aspiring DevOps engineer";
 export const DESCRIPTION =
-  "Moses Adera is a student from Nairobi. Projects: PitchEdge AI, StudyBridge, Atlas Radio and NebulaVPN, covering football forecasts, translated lectures, live world radio and a self-hosted VPN.";
+  "Moses Adera is a student from Nairobi. Projects: PitchEdge AI, StudyBridge, Atlas Radio, NebulaVPN and Office Installer, covering football forecasts, translated lectures, live world radio, a self-hosted VPN and Windows setup.";
 export const GITHUB = "https://github.com/mosesadera777-dev";

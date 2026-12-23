@@ -7,7 +7,6 @@ import {
   Scene,
   ShaderMaterial,
   Vector2,
-  Vector4,
   WebGLRenderer,
   Color,
 } from "three";
@@ -17,13 +16,13 @@ import { CAMERA_DISTANCE, CAMERA_FOV, GLOBE_PITCH, GLOBE_START } from "./still";
 
 const f = (n: number) => n.toFixed(4);
 
-/** One draw call. Each point carries its place in all four forms, and `uMix` blends between them. */
+/** One draw call. Each point carries its place in every form, and `uMix` blends between them. */
 const VERTEX = /* glsl */ `
-attribute vec4 aPitchedge, aStudybridge, aAtlas, aNebula;
+attribute vec4 aPitchedge, aStudybridge, aAtlas, aNebula, aInstaller;
 attribute float aSeed;
 uniform float uTime, uSize, uScale, uAspect, uDepth, uPush;
 uniform vec2 uShift, uPointer;
-uniform vec4 uMix;
+uniform float uMix[${FORMS.length}];
 varying float vTone, vFade;
 
 vec3 yaw(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x * c + p.z * s, p.y, -p.x * s + p.z * c); }
@@ -32,8 +31,17 @@ vec3 pitch(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, p.y
 void main() {
   // Points leave at slightly different times. Any set of weights gives a valid blend, so a morph can be interrupted.
   float late = aSeed * 0.35;
-  vec4 w = smoothstep(vec4(late), vec4(late + 0.65), uMix) + uMix * 0.001;
-  w /= w.x + w.y + w.z + w.w;
+  float w[${FORMS.length}];
+  float total = 0.0;
+  float most = 0.0;
+  for (int i = 0; i < ${FORMS.length}; i++) {
+    w[i] = smoothstep(late, late + 0.65, uMix[i]) + uMix[i] * 0.001;
+    total += w[i];
+  }
+  for (int i = 0; i < ${FORMS.length}; i++) {
+    w[i] /= total;
+    most = max(most, w[i]);
+  }
 
   vec3 towers = aPitchedge.xyz;
 
@@ -57,12 +65,17 @@ void main() {
     2.4 - along);
   float tunnelFade = (1.0 - far * far) * smoothstep(0.0, 0.06, far);
 
-  vec3 p = towers * w.x + bridge * w.y + globe * w.z + tunnel * w.w;
-  float travel = 1.0 - max(max(w.x, w.y), max(w.z, w.w));
+  // The check marks appear step by step, stay for a while and start again.
+  float mark = (aInstaller.w - 1.0) * 10.0;
+  float beat = mod(uTime, 8.0);
+  float markFade = mark > 0.5 ? smoothstep(mark * 0.55, mark * 0.55 + 0.3, beat) * (1.0 - smoothstep(7.5, 8.0, beat)) : 1.0;
+
+  vec3 p = towers * w[0] + bridge * w[1] + globe * w[2] + tunnel * w[3] + aInstaller.xyz * w[4];
+  float travel = 1.0 - most;
   p += travel * 0.55 * sin(vec3(1.7, 2.3, 1.1) * p.zxy + aSeed * 6.283 + uTime * 0.6);
 
-  vTone = min(1.0, dot(w, vec4(aPitchedge.w, aStudybridge.w, aAtlas.w, aNebula.w)));
-  vFade = dot(w, vec4(1.0, 1.0, globeFade, tunnelFade));
+  vTone = min(1.0, aPitchedge.w * w[0] + aStudybridge.w * w[1] + aAtlas.w * w[2] + aNebula.w * w[3] + aInstaller.w * w[4]);
+  vFade = w[0] + w[1] + globeFade * w[2] + tunnelFade * w[3] + markFade * w[4];
 
   vec4 view = modelViewMatrix * vec4(p * uScale, 1.0);
   gl_Position = projectionMatrix * view;
@@ -118,7 +131,7 @@ export function createScene({ canvas, buffers, state, force, onTooSlow }: SceneO
     uPush: { value: 0 },
     uShift: { value: new Vector2() },
     uPointer: { value: new Vector2(9, 9) },
-    uMix: { value: new Vector4(1, 0, 0, 0) },
+    uMix: { value: state.mix },
     uAccent: { value: new Color() },
   };
   const material = new ShaderMaterial({ uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, depthTest: false, depthWrite: false, blending: NormalBlending });
@@ -196,7 +209,6 @@ export function createScene({ canvas, buffers, state, force, onTooSlow }: SceneO
       const depth = (uniforms.uDepth.value += (state.depth - uniforms.uDepth.value) * ease * 0.5);
       points.rotation.y = pointer.leanX * 0.22 + depth * 0.5;
       points.rotation.x = -pointer.leanY * 0.14;
-      uniforms.uMix.value.fromArray(state.mix);
       uniforms.uShift.value.set(state.x, state.y);
       uniforms.uScale.value = state.scale * (1 + depth * 0.14);
       // Raw values on purpose: the shader writes straight to the screen without colour conversion.

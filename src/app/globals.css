@@ -30,6 +30,7 @@
 :root[data-signal="studybridge"] { --signal: #efbd66; }
 :root[data-signal="atlas-radio"] { --signal: #ff937a; }
 :root[data-signal="nebula-vpn"] { --signal: #9ad3ec; }
+:root[data-signal="office-installer"] { --signal: #b7a0f0; }
 
 *,
 *::before,

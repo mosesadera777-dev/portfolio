@@ -1,11 +1,12 @@
 "use client";
 
-import { Fragment, useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { PROJECTS, SHARED_STACK } from "@/data/projects";
 import { gsap, MOTION, useGSAP, WIDE } from "@/lib/motion";
+import { ProjectName } from "./ProjectName";
 import styles from "./Stack.module.css";
 
-/** Four coloured lines run down the table, one per project, with a stop at every tool it uses. */
+/** Coloured lines run down the table, one per project, with a stop at every tool it uses. */
 export function Stack() {
   const ref = useRef<HTMLElement>(null);
 
@@ -57,13 +58,9 @@ export function Stack() {
                 <th scope="col">Tool</th>
                 {PROJECTS.map((p) => (
                   <th key={p.slug} scope="col" style={{ color: p.signal }}>
-                    {/* Lets a joined name such as StudyBridge break between its words on a phone. */}
-                    {p.name.split(/(?<=[a-z])(?=[A-Z])/).map((part) => (
-                      <Fragment key={part}>
-                        {part}
-                        <wbr />
-                      </Fragment>
-                    ))}
+                    <span>
+                      <ProjectName name={p.name} />
+                    </span>
                   </th>
                 ))}
               </tr>

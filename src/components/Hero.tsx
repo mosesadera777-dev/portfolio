@@ -6,6 +6,7 @@ import { field, prefersStill } from "@/field/controller";
 import { useActiveForm, useFieldPaused } from "@/field/useField";
 import { gsap, MOTION, ScrollTrigger, SplitText, useGSAP, WIDE } from "@/lib/motion";
 import { Action } from "./Action";
+import { ProjectName } from "./ProjectName";
 import styles from "./Hero.module.css";
 
 const TURN_EVERY = 6500;
@@ -34,7 +35,7 @@ function Dial({ inView }: { inView: boolean }) {
       </div>
       <div className={styles.scale} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}>
         <span className={styles.ticks} aria-hidden="true" />
-        <span className={styles.needle} aria-hidden="true" style={{ transform: `translateX(${active * 100}%)` }} />
+        <span className={styles.needle} aria-hidden="true" style={{ width: `${100 / PROJECTS.length}%`, transform: `translateX(${active * 100}%)` }} />
         <ul>
           {PROJECTS.map((p, i) => (
             <li key={p.slug}>
@@ -48,7 +49,7 @@ function Dial({ inView }: { inView: boolean }) {
                 }}
                 onBlur={() => setHeld(false)}
               >
-                {p.name}
+                <ProjectName name={p.name} />
               </a>
             </li>
           ))}
@@ -114,7 +115,7 @@ export function Hero() {
           I build software that has to work live.
         </h1>
         <p className={styles.lead} data-intro data-rise>
-          I&rsquo;m Moses Adera, a student from Nairobi working towards DevOps. These are my four projects: football forecasts, translated lectures, world radio and a private network.
+          I&rsquo;m Moses Adera, a student from Nairobi working towards DevOps. These are my five projects: football forecasts, translated lectures, world radio, a private network and an Office installer.
         </p>
         <div className={styles.actions} data-intro data-rise>
           <Action href="#work">See the work</Action>

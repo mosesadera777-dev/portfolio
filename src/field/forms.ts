@@ -2,11 +2,11 @@ import { scoreline } from "@/lib/scoreline";
 import { LAND_BITS, LAND_SAMPLES } from "./land";
 
 /**
- * The four shapes the point field can take, one per project. Every point is [x, y, z, tone],
+ * The shapes the point field can take, one per project. Every point is [x, y, z, tone],
  * where tone runs from 0 (quiet, neutral) to 1 (the project's colour).
  * Pure and deterministic, so the WebGL scene and the still fallback draw the same thing.
  */
-export const FORMS = ["pitchedge", "studybridge", "atlas", "nebula"] as const;
+export const FORMS = ["pitchedge", "studybridge", "atlas", "nebula", "installer"] as const;
 export type FormName = (typeof FORMS)[number];
 
 export type P = [number, number, number, number];
@@ -141,7 +141,49 @@ function tunnel(): P[] {
   return out;
 }
 
-const BUILDERS: Record<FormName, () => P[]> = { pitchedge: scorelineTowers, studybridge: bridge, atlas: globe, nebula: tunnel };
+/**
+ * Five steps up, with a check mark standing on each. A mark's tone is 1.1 on the first step to 1.5 on
+ * the last, which tells the shader in which order they appear.
+ */
+function stairs(): P[] {
+  const run = 0.72;
+  const rise = 0.4;
+  const half = 0.7;
+  const out: P[] = [];
+  const marks: P[] = [];
+  const turn = ([x, y, z, tone]: P): P => {
+    const [tx, ty, tz] = tilt([x, y - 1.05, z, 0], 0.52, 0.36);
+    return [tx + 0.12, ty, tz, tone];
+  };
+  for (let s = 0; s < 5; s++) {
+    const left = (s - 2.5) * run;
+    const top = (s + 1) * rise;
+    for (let j = 0; j <= 25; j++) {
+      const z = -half + (j / 25) * half * 2;
+      for (let i = 1; i <= 14; i++) out.push([left + (i / 14) * run, top, z, 0.2]);
+      for (let i = 1; i < 8; i++) out.push([left, top - (i / 8) * rise, z, 0.3]);
+    }
+    // The edge you would step on, then the outline of both sides.
+    for (let j = 0; j <= 80; j++) for (const drop of [0, 0.018]) out.push([left, top - drop, -half + (j / 80) * half * 2, 0.95]);
+    for (const z of [-half, half]) {
+      const tone = z > 0 ? 0.8 : 0.4;
+      for (let i = 0; i <= 30; i++) out.push([left + (i / 30) * run, top, z, tone]);
+      for (let i = 0; i <= 15; i++) out.push([left, top - (i / 15) * rise, z, tone]);
+    }
+    for (let i = 0; i < 10; i++) for (let y = 0.04; y < top; y += 0.08) out.push([left + ((i + 0.5) / 10) * run, y, half, 0.14]);
+    // Drawn after the turn, so every mark faces the reader.
+    const [cx, cy, cz] = turn([left + run / 2, top + 0.17, 0, 0]);
+    const corners = [[-0.17, 0], [-0.05, -0.13], [0.19, 0.17]];
+    for (const [leg, count] of [[0, 14], [1, 30]]) {
+      const [ax, ay] = corners[leg];
+      const [bx, by] = corners[leg + 1];
+      for (let i = 0; i <= count; i++) for (let k = 0; k < 5; k++) marks.push([cx + ax + ((bx - ax) * i) / count, cy + ay + ((by - ay) * i) / count + k * 0.017, cz, 1.1 + s * 0.1]);
+    }
+  }
+  return [...out.map(turn), ...marks];
+}
+
+const BUILDERS: Record<FormName, () => P[]> = { pitchedge: scorelineTowers, studybridge: bridge, atlas: globe, nebula: tunnel, installer: stairs };
 
 /** Turns a stored tunnel point into a position. The vertex shader repeats this with time added. */
 export function tunnelPosition(angle: number, radius: number, distance: number): [number, number, number] {

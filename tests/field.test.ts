@@ -24,6 +24,18 @@ describe("point field", () => {
     }
   });
 
+  it("puts a check mark on each of the installer's five steps, one above the other", () => {
+    const { forms, count } = buildField(4600);
+    const marks = new Map<string, number[]>();
+    for (let i = 0; i < count; i++) {
+      const [, y, , tone] = forms.installer.subarray(i * 4, i * 4 + 4);
+      if (tone > 1.05) marks.set(tone.toFixed(1), [...(marks.get(tone.toFixed(1)) ?? []), y]);
+    }
+    expect([...marks.keys()].sort()).toEqual(["1.1", "1.2", "1.3", "1.4", "1.5"]);
+    const heights = [...marks].sort().map(([, ys]) => Math.min(...ys));
+    expect(heights).toEqual([...heights].sort((a, b) => a - b));
+  });
+
   it("thins evenly, so the first half still spans the whole globe", () => {
     const { forms, count } = buildField(8600);
     const xs = Array.from({ length: count / 2 }, (_, i) => forms.atlas[i * 4]);

@@ -5,12 +5,13 @@ import { PROJECTS, type Project } from "@/data/projects";
 import { field, prefersStill } from "@/field/controller";
 import { openCase, useOpenCase } from "@/lib/caseRoute";
 import { FINE_POINTER, gsap, MOTION, ScrollTrigger, useGSAP, WIDE } from "@/lib/motion";
+import { GITHUB } from "@/lib/site";
 import { Action } from "./Action";
 import { CaseStudy } from "./CaseStudy";
 import styles from "./Work.module.css";
 
 function Plate({ project }: { project: Project }) {
-  const live = project.links[0];
+  const [first] = project.links;
   return (
     <article className={styles.plate} data-plate>
       <h2 id={`${project.slug}-title`}>{project.name}</h2>
@@ -27,8 +28,8 @@ function Plate({ project }: { project: Project }) {
         <Action onClick={() => openCase(project.slug)} aria-haspopup="dialog" aria-describedby={`${project.slug}-title`}>
           Open the case study
         </Action>
-        <Action href={live.href} quiet>
-          Visit the live site
+        <Action href={first.href} quiet>
+          {first.href.startsWith(GITHUB) ? "See it on GitHub" : "Visit the live site"}
           <span className="visually-hidden"> for {project.name}</span>
         </Action>
       </div>

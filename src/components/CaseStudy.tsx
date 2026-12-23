@@ -15,6 +15,7 @@ const INSTRUMENTS = {
   studybridge: dynamic(() => import("@/instruments/Translation"), { ssr: false }),
   "atlas-radio": dynamic(() => import("@/instruments/Teleport"), { ssr: false }),
   "nebula-vpn": dynamic(() => import("@/instruments/Keys"), { ssr: false }),
+  "office-installer": dynamic(() => import("@/instruments/Problems"), { ssr: false }),
 };
 
 export function CaseStudy({ project, next, open }: { project: Project; next: Project; open: boolean }) {
@@ -35,7 +36,8 @@ export function CaseStudy({ project, next, open }: { project: Project; next: Pro
         // Focus the scroll area, so the arrow keys and Page Down work straight away.
         panel.focus({ preventScroll: true });
         if (still) {
-          gsap.set([dialog, panel], { clearProps: "all" });
+          // Not "all": that would also take the project's colour off the dialog.
+          gsap.set([dialog, panel], { clearProps: "--veil,transform" });
           return;
         }
         gsap

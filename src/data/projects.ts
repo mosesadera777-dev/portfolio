@@ -4,7 +4,7 @@ export interface ProjectLink {
 }
 
 export interface Project {
-  slug: "pitchedge-ai" | "studybridge" | "atlas-radio" | "nebula-vpn";
+  slug: "pitchedge-ai" | "studybridge" | "atlas-radio" | "nebula-vpn" | "office-installer";
   name: string;
   /** The project’s colour on dark, and as a ground for ink-coloured text. */
   signal: string;
@@ -17,7 +17,7 @@ export interface Project {
   path: { name: string; does: string }[];
   highlights: { title: string; body: string }[];
   stack: string[];
-  /** The live site comes first. */
+  /** The live site comes first. A project without one starts with its source. */
   links: ProjectLink[];
   note?: string;
 }
@@ -206,17 +206,60 @@ export const PROJECTS: readonly Project[] = [
       { label: "Source code", href: "https://github.com/mosesadera777-dev/nebula-vpn" },
     ],
   },
+  {
+    slug: "office-installer",
+    name: "Office Installer",
+    signal: "#b7a0f0",
+    line: "Installs Office, and says what’s wrong when it can’t.",
+    summary:
+      "A PowerShell program that puts Office Home 2024 on a Windows 11 PC with a double-click. It uses Microsoft’s own deployment tool, checks the PC first, saves every file before it installs anything, and explains each problem in plain English.",
+    reading: "Five steps, each one checked before the next",
+    facts: [
+      { label: "Installs", value: "Word, Excel, PowerPoint and OneNote" },
+      { label: "Runs on", value: "Windows 11 Home and Pro" },
+      { label: "Tested", value: "270 automated tests and a real PC" },
+    ],
+    path: [
+      { name: "Check the PC", does: "Windows version, clock, internet, services, pending restarts and other running installers." },
+      { name: "Look for saved files", does: "Complete files from an earlier run or a USB drive are used again." },
+      { name: "Get the files", does: "Fetches Microsoft’s setup.exe and checks its signature, then saves all Office files and checks every one." },
+      { name: "Remove old versions", does: "Only after a clear yes, and only once the new files are complete." },
+      { name: "Install and check", does: "Installs from the saved files, then makes sure Word, Excel and PowerPoint are really there." },
+    ],
+    highlights: [
+      {
+        title: "All the files first, then the installation",
+        body: "No Office is removed or installed until the whole download is saved and checked. An interrupted download continues where it stopped, and damaged files are fetched again.",
+      },
+      {
+        title: "Signed by Microsoft, or it doesn’t run",
+        body: "The signature on setup.exe is checked before every start. The file stays locked while it runs, so nobody can swap it in between.",
+      },
+      {
+        title: "Only a clear yes counts",
+        body: "An older Office is removed only if you answer yes. An empty or unclear answer is asked again, and no answer at all counts as no.",
+      },
+      {
+        title: "Every stop says what to do",
+        body: "Microsoft’s installer can stop with “Command not supported”, which doesn’t say what’s wrong. This one names the problem, lists the steps to fix it and writes a log without user names or the PC’s name.",
+      },
+    ],
+    stack: ["PowerShell 5.1", "Office Deployment Tool", "Authenticode", "Windows API", "Pester"],
+    links: [{ label: "See it on GitHub", href: "https://github.com/mosesadera777-dev/office-home-2024-installer" }],
+    note: "An independent project, not made or supported by Microsoft. You need your own Office license.",
+  },
 ];
 
 /** Tools shared between the projects. `used` follows the order of PROJECTS. */
-export const SHARED_STACK: readonly { tool: string; role: string; used: readonly [boolean, boolean, boolean, boolean] }[] = [
-  { tool: "Cloudflare", role: "Hosting at the edge", used: [true, true, true, true] },
-  { tool: "Next.js and TypeScript", role: "Interfaces and APIs", used: [true, false, true, true] },
-  { tool: "PostgreSQL", role: "Neon and Supabase", used: [true, true, false, true] },
-  { tool: "Web Crypto", role: "Signing and verification", used: [true, true, false, true] },
-  { tool: "Scheduled and queued jobs", role: "Work that runs unattended", used: [true, true, false, false] },
-  { tool: "Telegram Bot API", role: "Delivery and chat", used: [true, true, false, false] },
-  { tool: "Workers AI", role: "Translation and tutoring", used: [false, true, false, false] },
-  { tool: "HLS and Media Session", role: "Live audio", used: [false, false, true, false] },
-  { tool: "WireGuard and Xray", role: "Encrypted networking", used: [false, false, false, true] },
+export const SHARED_STACK: readonly { tool: string; role: string; used: readonly [boolean, boolean, boolean, boolean, boolean] }[] = [
+  { tool: "Cloudflare", role: "Hosting at the edge", used: [true, true, true, true, false] },
+  { tool: "Next.js and TypeScript", role: "Interfaces and APIs", used: [true, false, true, true, false] },
+  { tool: "PostgreSQL", role: "Neon and Supabase", used: [true, true, false, true, false] },
+  { tool: "Web Crypto", role: "Signing and verification", used: [true, true, false, true, false] },
+  { tool: "Scheduled and queued jobs", role: "Work that runs unattended", used: [true, true, false, false, false] },
+  { tool: "Telegram Bot API", role: "Delivery and chat", used: [true, true, false, false, false] },
+  { tool: "Workers AI", role: "Translation and tutoring", used: [false, true, false, false, false] },
+  { tool: "HLS and Media Session", role: "Live audio", used: [false, false, true, false, false] },
+  { tool: "WireGuard and Xray", role: "Encrypted networking", used: [false, false, false, true, false] },
+  { tool: "PowerShell", role: "Checks and automation on Windows", used: [false, false, false, false, true] },
 ];
