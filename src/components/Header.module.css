@@ -1,0 +1,40 @@
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px var(--gutter);
+  font-family: var(--wide);
+  font-size: 0.9375rem;
+  font-weight: 520;
+  letter-spacing: -0.01em;
+}
+
+.name { font-weight: 640; }
+
+.header nav {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 36px);
+}
+
+.header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat;
+  transition: background-size 0.35s var(--settle);
+}
+
+@media (hover: hover) {
+  .header a:hover { background-size: 100% 1px; }
+}
+
+@media (max-width: 560px) {
+  .header { font-size: 0.875rem; }
+  .github { display: none !important; }
+}

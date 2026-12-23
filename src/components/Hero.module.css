@@ -1,0 +1,155 @@
+.hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+  padding: 112px var(--gutter) 0;
+}
+
+.words {
+  align-self: end;
+  max-width: min(58vw, 980px);
+  padding-bottom: clamp(28px, 5vh, 56px);
+}
+
+.words h1 {
+  font-size: clamp(2.75rem, 6.1vw, 6.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.lead {
+  max-width: 34em;
+  margin-top: clamp(20px, 3.2vh, 36px);
+  font-size: clamp(1.125rem, 1.35vw, 1.3125rem);
+  color: var(--soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: clamp(20px, 3.2vh, 36px);
+}
+
+.cue {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--wide);
+  font-size: 0.8125rem;
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.cue i {
+  width: 1px;
+  height: 56px;
+  background: var(--text);
+  transform-origin: bottom;
+}
+
+.dial { padding-bottom: 22px; }
+
+.reading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding-bottom: 10px;
+  color: var(--soft);
+}
+
+.pause {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-family: var(--wide);
+  font-size: 0.8125rem;
+  color: var(--soft);
+}
+
+.scale { position: relative; }
+
+/* Fine ticks with a taller one every fifth, like the face of a receiver. */
+.ticks {
+  display: block;
+  height: 26px;
+  border-top: 1px solid var(--line-strong);
+  background:
+    repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 5%) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 1%) 0 0 / 100% 46% no-repeat;
+}
+
+.needle {
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 25%;
+  height: 46px;
+  transition: transform 0.9s var(--settle);
+  pointer-events: none;
+}
+
+.needle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--signal);
+}
+
+.scale ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.scale a {
+  display: block;
+  padding: 12px 12px 14px;
+  font-family: var(--wide);
+  font-size: clamp(0.8125rem, 1.25vw, 1.125rem);
+  font-weight: 540;
+  letter-spacing: -0.015em;
+  color: var(--soft);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.scale a[data-active],
+.scale a:hover { color: var(--text); }
+
+@media (hover: hover) {
+  .pause:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+}
+
+@media (max-width: 860px) {
+  .hero { padding-top: 40svh; }
+  .reading { font-size: 1rem; line-height: 1.35; }
+  .words { max-width: none; padding-bottom: 20px; }
+  .lead, .actions { margin-top: 16px; }
+  .lead { line-height: 1.45; }
+  .words h1 { font-size: clamp(2.375rem, 10.6vw, 4.5rem); }
+  .cue { display: none; }
+  .scale a { padding: 10px 6px 14px 8px; letter-spacing: -0.03em; }
+}
+
+@media (max-width: 420px) {
+  .scale a { padding-inline: 5px 0; font-size: 0.71875rem; letter-spacing: -0.045em; white-space: nowrap; }
+}
+
+/* Nothing moves by itself in this mode, so there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .pause { display: none; }
+}
+
+@media (max-height: 760px) and (min-width: 861px) {
+  .words h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+  .cue { display: none; }
+}

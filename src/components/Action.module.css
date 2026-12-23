@@ -1,0 +1,55 @@
+.solid,
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border: 0;
+  background: none;
+  font-family: var(--wide);
+  font-size: 0.9375rem;
+  font-weight: 540;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.solid {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 14px 24px;
+  border-radius: 2px;
+  background: var(--signal);
+  color: var(--ink);
+}
+
+/* A lighter plate slides up on hover, so the button changes without changing colour family. */
+.solid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--action-hover, var(--text));
+  transform: translateY(101%);
+  transition: transform 0.45s var(--settle);
+}
+
+.solid:active::before { transition-duration: 0.1s; }
+.solid > span { display: inline-block; }
+
+.quiet {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.25s;
+}
+
+.arrow { flex: none; transition: transform 0.35s var(--settle); }
+
+@media (hover: hover) {
+  .solid:hover::before { transform: none; }
+  .quiet:hover { text-decoration-color: currentColor; }
+  .solid:hover .arrow,
+  .quiet:hover .arrow { transform: translate(2px, -2px); }
+}

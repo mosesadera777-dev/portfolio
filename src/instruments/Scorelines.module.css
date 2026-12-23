@@ -1,0 +1,82 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.sliders { display: grid; gap: 16px; }
+
+.sliders label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+}
+
+.sliders input { grid-column: 1 / -1; }
+.sliders output { font-variant-numeric: tabular-nums; }
+.hint { margin-top: 12px; font-size: 1rem; line-height: 1.45; color: var(--soft); }
+
+.outcomes { display: grid; gap: 14px; margin-top: 24px; }
+
+.outcomes > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 12px;
+}
+
+.outcomes dd {
+  font-family: var(--wide);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.outcomes span {
+  grid-column: 1 / -1;
+  height: 4px;
+  background: var(--signal);
+  transform-origin: left;
+  transition: transform 0.35s var(--settle);
+}
+
+.grid {
+  width: 100%;
+  height: fit-content;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-family: var(--wide);
+  font-size: clamp(0.6875rem, 1.15vw, 0.875rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid caption {
+  padding-bottom: 8px;
+  font-family: var(--read);
+  font-size: 1.125rem;
+  text-align: left;
+}
+
+.grid thead td, .grid tbody th { width: 1.6em; }
+.grid th { padding: 4px 0; color: var(--soft); font-weight: 500; }
+
+.grid tbody td {
+  height: clamp(38px, 5vw, 54px);
+  padding: 0;
+  text-align: center;
+  color: #fff;
+  background: color-mix(in oklab, var(--signal) var(--heat), var(--ground));
+  transition: background 0.25s;
+}
+
+.grid td[data-hot] { color: #000; font-weight: 600; }
+
+.grid tfoot td {
+  padding-top: 6px;
+  font-family: var(--read);
+  font-size: 1rem;
+  color: var(--soft);
+}
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,101 @@
+.section {
+  position: relative;
+  z-index: 2;
+  background: var(--sunk);
+}
+
+.inner {
+  display: grid;
+  align-content: center;
+  gap: clamp(20px, 3.4vh, 40px);
+  min-height: 100svh;
+  padding: clamp(56px, 7vh, 96px) var(--gutter);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px 48px;
+}
+
+.intro h2 { font-size: clamp(2.125rem, 4.4vw, 4.25rem); }
+.intro p { max-width: 24em; color: var(--soft); }
+
+.frame { --head: 60px; --first: 40%; position: relative; }
+
+.frame table {
+  position: relative;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.frame thead th {
+  height: var(--head);
+  padding: 0 8px 14px;
+  vertical-align: bottom;
+  font-family: var(--wide);
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  font-weight: 560;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.frame thead th:first-child {
+  width: var(--first);
+  padding-left: 0;
+  color: var(--soft);
+  text-align: left;
+}
+
+.frame tbody th {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 18px;
+  padding: clamp(9px, 1.35vh, 15px) 12px clamp(9px, 1.35vh, 15px) 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.frame tbody th span {
+  font-family: var(--wide);
+  font-size: clamp(0.9375rem, 1.5vw, 1.3125rem);
+  font-weight: 540;
+  letter-spacing: -0.02em;
+}
+
+.frame tbody th small { font-size: 1rem; color: var(--soft); }
+.frame tbody tr { border-top: 1px solid var(--line); }
+.frame td { position: relative; padding: 0; text-align: center; }
+
+.stop {
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--stop);
+  box-shadow: 0 0 0 5px var(--sunk);
+}
+
+.lines {
+  position: absolute;
+  inset: var(--head) 0 0 var(--first);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+}
+
+.lines span { width: 2px; opacity: 0.75; transform-origin: top; }
+
+@media (max-width: 860px) {
+  .inner { min-height: 0; }
+  .frame { --first: 44%; }
+  .frame thead th { padding-inline: 2px; font-size: 0.75rem; }
+  .stop { width: 14px; height: 14px; box-shadow: 0 0 0 4px var(--sunk); }
+  .frame tbody th small { font-size: 0.875rem; line-height: 1.3; }
+}
